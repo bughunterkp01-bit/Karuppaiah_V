@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karuppaiah V — Cyber Security Engineer & Bug Bounty Hunter</title>
+<meta name="description" content="Cyber Security Engineer with 5+ years in VAPT, web/API pentesting and responsible disclosure on HackerOne, Bugcrowd, Intigriti and YesWeHack.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030014;--v:#8b5cf6;--v2:#b49bff;--bl:#3b82f6;--cy:#22d3ee;--gn:#22ff88;--pk:#ff4d8d;--am:#fbbf24;--tx:#cfcbee;--mut:#a79fd4;--bd:rgba(180,155,255,.22)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font:500 16px/1.7 'Inter',system-ui,sans-serif;color:var(--tx);background:var(--bg);overflow-x:hidden}
+a{color:inherit;text-decoration:none}ul{list-style:none}
+::selection{background:var(--v);color:#fff}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:74rem;margin:0 auto;padding:0 1.4rem}
+.grad{background:linear-gradient(90deg,var(--v),var(--bl),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.bh{position:absolute;top:0;left:50%;width:min(46rem,100%);height:12rem;transform:translateX(-50%);z-index:1;pointer-events:none;overflow:hidden}
+.bh::before{content:"";position:absolute;left:50%;top:-4.5rem;width:24rem;height:9rem;transform:translateX(-50%);border-radius:50%;background:#000;
+ box-shadow:0 0 0 3px #fff,0 0 28px 8px #c4b5fd,0 18px 70px 28px rgba(124,58,237,.85),0 30px 120px 50px rgba(59,130,246,.4);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{filter:brightness(1.35)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:.9rem 0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:700;color:#fff;font-size:.95rem}
+.logo i{display:grid;place-items:center;width:2rem;height:2rem;border-radius:.6rem;font:700 .8rem 'JetBrains Mono';background:linear-gradient(135deg,var(--v),var(--cy));color:#fff;box-shadow:0 0 18px rgba(139,92,246,.7)}
+.pill{display:none;gap:1.6rem;padding:.65rem 1.6rem;border-radius:999px;background:rgba(20,10,50,.6);border:1px solid var(--bd);backdrop-filter:blur(12px);font-size:.88rem;font-weight:600}
+@media(min-width:860px){.pill{display:flex}}
+.pill a{color:var(--tx);transition:.2s}.pill a:hover{color:#fff;text-shadow:0 0 12px var(--v2)}
+.soc{display:flex;gap:.5rem}
+.soc a,.ib{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--bd);color:var(--tx);background:rgba(139,92,246,.12);transition:.2s}.soc svg{width:1.05rem;height:1.05rem}.ib{width:3.4rem;height:3.4rem}.ib svg{width:1.4rem;height:1.4rem}.icons{display:flex;gap:.9rem;margin:0 0 1.5rem}
+.soc a:hover,.ib:hover{color:#fff;border-color:var(--cy);box-shadow:0 0 18px rgba(34,211,238,.55);transform:translateY(-2px)}
+
+.btn{display:inline-block;font:600 .92rem 'Inter';padding:.85rem 1.7rem;border-radius:.7rem;border:1px solid var(--bd);cursor:pointer;transition:.2s;color:#fff;background:rgba(80,40,200,.28)}
+.btn:hover{transform:translateY(-2px);border-color:var(--v2);box-shadow:0 0 26px rgba(139,92,246,.55)}
+.btn.g{background:linear-gradient(90deg,var(--v),var(--bl));border-color:transparent;box-shadow:0 10px 30px rgba(99,102,241,.45)}
+
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:7rem 0 4rem;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(139,92,246,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.07) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 60% 50%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 60% 50%,#000,transparent 70%)}
+.hero::after{content:"";position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,var(--cy),transparent);opacity:.55;animation:sweep 7s linear infinite}
+@keyframes sweep{to{top:100%}}
+.hero .in{position:relative;max-width:36rem}
+.badge{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem .9rem;border-radius:999px;border:1px solid rgba(139,92,246,.6);background:rgba(60,30,140,.3);font-size:.8rem;font-weight:600;color:#e4dcff;margin-bottom:1.4rem}
+.badge b{width:.55rem;height:.55rem;border-radius:50%;background:var(--gn);box-shadow:0 0 10px var(--gn);animation:bk 1.4s infinite}
+@keyframes bk{50%{opacity:.25}}
+h1{font-size:clamp(2.5rem,6.5vw,4.4rem);line-height:1.08;font-weight:700;color:#fff;letter-spacing:-.03em;min-height:2.2em}
+.hero p.d{margin:1.4rem 0 2rem;font-size:1.05rem;color:#ddd8f7}
+.lock{display:inline-block;width:.75em;height:.75em;vertical-align:-.04em;margin-left:.25em;color:var(--gn);filter:drop-shadow(0 0 10px currentColor);transition:color .4s}.lock .sh{transition:transform .5s;transform-origin:17px 11px}.lock.open{color:var(--pk)}.lock.open .sh{transform:translateY(-2.5px) rotate(26deg)}
+h1.hot #h1a{text-shadow:3px 0 var(--pk),-3px 0 var(--cy);animation:jit .12s infinite}
+@keyframes jit{50%{transform:translate(2px,-1px)}}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.hint{margin-top:2.2rem;font:500 .8rem 'JetBrains Mono',monospace;color:var(--mut)}
+
+section{padding:4.5rem 0 1rem}
+.lab{font-size:.85rem;font-weight:700;color:var(--cy);margin-bottom:.6rem}
+h2{font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.12;font-weight:700;color:#fff;letter-spacing:-.02em;margin-bottom:1.6rem}
+h3{color:#fff;font-weight:700;font-size:1.1rem;line-height:1.3;margin-bottom:.6rem}
+.card{background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid var(--bd);border-radius:1.1rem;backdrop-filter:blur(14px);padding:1.5rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--v2);box-shadow:0 18px 50px rgba(99,102,241,.28)}
+.g{display:grid;gap:1.2rem}
+@media(min-width:820px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.s2{grid-column:span 2}.all{grid-column:1/-1}}
+.about{display:grid;gap:2.5rem}
+@media(min-width:900px){.about{grid-template-columns:1.1fr .9fr;align-items:start}}
+.about p{margin-bottom:1rem;font-size:1.02rem}
+.about b{color:#fff;font-weight:700}.about em{font-style:normal;color:var(--cy);font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.stat{min-height:8.5rem;display:flex;flex-direction:column;justify-content:flex-end}
+.stat b{font-size:3rem;line-height:1;font-weight:700;color:#fff;letter-spacing:-.03em}
+.stat span{color:var(--mut);font-size:.88rem;font-weight:600;margin-top:.4rem}
+.svc .ic{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:.75rem;margin-bottom:1rem;font:700 .82rem 'JetBrains Mono';color:#fff;background:linear-gradient(135deg,var(--v),var(--cy));box-shadow:0 8px 22px rgba(99,102,241,.5)}
+.svc p{font-size:.92rem}
+
+.sim{display:grid;gap:1.2rem}
+@media(min-width:900px){.sim{grid-template-columns:1.35fr 1fr}}
+.term{background:#02000d;border:1px solid var(--bd);border-radius:1rem;overflow:hidden;box-shadow:0 0 50px rgba(139,92,246,.2)}
+.tb{display:flex;align-items:center;gap:.4rem;padding:.6rem .9rem;border-bottom:1px solid var(--bd);font:500 .74rem 'JetBrains Mono',monospace;color:var(--mut)}
+.tb i{width:.65rem;height:.65rem;border-radius:50%;background:var(--pk)}.tb i+i{background:var(--am)}.tb i+i+i{background:var(--gn)}.tb span{margin-left:.6rem}
+#term{height:21rem;overflow:hidden;padding:1rem;font:500 .82rem/1.65 'JetBrains Mono',monospace;color:#e6e3ff}
+#term .gr{color:var(--gn)}#term .o{color:var(--mut)}#term .warn{color:var(--am);font-weight:700}
+.prog{height:3px;background:rgba(255,255,255,.08)}#bar{height:100%;width:0;background:linear-gradient(90deg,var(--v),var(--cy),var(--gn));transition:width .5s}
+#finds{display:grid;gap:.7rem;align-content:start}
+.find{padding:.8rem 1rem;border-radius:.8rem;border:1px solid var(--bd);border-left:4px solid var(--gn);background:rgba(255,255,255,.05);animation:pop .5s}
+.find b{display:block;color:#fff;font-size:.95rem}.find span{font-size:.78rem;font-weight:700;color:var(--gn)}
+.find.crit{border-left-color:var(--pk)}.find.crit span{color:var(--pk)}.find.high{border-left-color:var(--am)}.find.high span{color:var(--am)}
+@keyframes pop{from{opacity:0;transform:translateX(24px)}}
+.note{font-size:.78rem;color:var(--mut);margin-top:.8rem}
+
+.job .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem}
+.job .dt{font-size:.82rem;font-weight:600;color:var(--mut)}
+.job .co{color:var(--cy);font-weight:700;font-size:.95rem;margin-bottom:.9rem}
+.job li{position:relative;padding-left:1.3rem;margin-top:.55rem;font-size:.93rem}
+.job li::before{content:"";position:absolute;left:0;top:.62rem;width:.5rem;height:.5rem;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--cy))}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{font:700 .76rem 'JetBrains Mono',monospace;padding:.3rem .7rem;border-radius:999px;background:rgba(139,92,246,.16);border:1px solid var(--bd);color:#efe9ff;transition:.2s}
+.tag:hover{border-color:var(--gn);color:var(--gn)}
+.cert{display:flex;gap:.8rem;align-items:center;padding:.85rem 1rem;font-weight:600;font-size:.93rem;color:#fff}
+.cert::before{content:"✓";flex:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--cy));font-size:.75rem}
+.cinfo li{margin-bottom:1rem}.cinfo small{display:block;color:var(--cy);font-weight:700;font-size:.8rem}.cinfo a,.cinfo span{color:#fff;font-weight:600}
+form{display:grid;gap:.9rem}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--tx);margin-bottom:.3rem}
+input,textarea{width:100%;background:rgba(3,0,20,.7);border:1px solid var(--bd);border-radius:.75rem;padding:.75rem .9rem;color:#fff;font:500 .95rem 'Inter';outline:none}
+input::placeholder,textarea::placeholder{color:#7f76ad}
+input:focus,textarea:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+textarea{min-height:6rem;resize:vertical}
+#st{font-size:.85rem;min-height:1.2rem;font-weight:600}#st.ok{color:var(--gn)}#st.err{color:var(--pk)}
+footer{position:relative;z-index:2;margin-top:4.5rem;border-top:1px solid var(--bd);background:rgba(3,0,20,.7);backdrop-filter:blur(10px);padding:1.8rem 0;text-align:center;font-size:.85rem;color:var(--mut)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bh" aria-hidden="true"></div>
+
+<nav><div class="wrap">
+  <a href="#top" class="logo"><i>KV</i>Karuppaiah V</a>
+  <div class="pill"><a href="#about">About</a><a href="#simulation">Simulation</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+  <div class="soc"><a href="mailto:karuppaiahveerakalai@gmail.com" aria-label="Email" title="Email me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a href="https://www.linkedin.com/in/karuppaiah-v" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2.5 9h5v12h-5zM9.5 9h4.8v1.7h.07c.67-1.2 2.3-2.47 4.73-2.47 5.06 0 6 3.3 6 7.6V21h-5v-6.34c0-1.5-.03-3.44-2.1-3.44-2.1 0-2.42 1.64-2.42 3.33V21h-5V9Z"/></svg></a></div>
+</div></nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div class="in">
+      <div class="badge"><b></b>Cyber Security Engineer Portfolio</div>
+      <h1 id="ttl"><span id="h1a">Hacking</span> systems <span id="h1b" class="grad">to secure them.</span><svg id="lock" class="lock open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sh"><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g><rect x="4" y="11" width="16" height="10" rx="2" fill="currentColor" fill-opacity=".22"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg></h1>
+      <p class="d">I'm Karuppaiah V, a Cyber Security Engineer with 5+ years of experience in VAPT, web and API pentesting and bug bounty. I find IDORs, SQL injection and RCE before attackers do.</p>
+      <div class="cta"><a href="#simulation" class="btn g">Watch a pentest</a><a href="#contact" class="btn">Hire me</a></div>
+      <div class="hint">&gt; orbit: burp, nmap, sqlmap, metasploit...</div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="about">
+      <div class="rv">
+        <div class="lab">About</div>
+        <h2>Security built from the infrastructure up</h2>
+        <p><b>Cyber Security Engineer with 5+ years of experience</b> across IT infrastructure and offensive security. I started as a <em>system administrator</em> (Active Directory, Cisco networking, Fortinet firewalls, Windows and Linux) and moved into <b>VAPT, web and API pentesting and bug bounty</b>.</p>
+        <p>I have reported <b>20+ vulnerabilities</b> on <em>HackerOne, Bugcrowd, Intigriti, YesWeHack and OpenBugBounty</em>, including critical <b>IDOR, RCE and SQL injection</b> findings in well-known platforms. I look for the misconfigurations, broken access controls and business-logic gaps that scanners miss.</p>
+        <p>Certified in <em>CEH, CCNA and RHCE/RHCSA</em>. Currently focused on <b>web and API security, GraphQL and responsible disclosure</b>.</p>
+      </div>
+      <div class="stats rv">
+        <div class="card stat"><b>5+</b><span>Years of experience</span></div>
+        <div class="card stat"><b>20+</b><span>Vulnerabilities reported</span></div>
+        <div class="card stat"><b>5</b><span>Bug bounty platforms</span></div>
+        <div class="card stat"><b>8</b><span>Certifications</span></div>
+        <div class="card s2"><div class="tags"><span class="tag">HackerOne</span><span class="tag">Bugcrowd</span><span class="tag">Intigriti</span><span class="tag">YesWeHack</span><span class="tag">OpenBugBounty</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section><div class="lab">What I do</div><h2>Security services</h2><div class="g g3" id="svc"></div></section>
+
+  <section id="simulation">
+    <div class="lab">Live simulation</div><h2>How a pentest unfolds</h2>
+    <div class="sim rv">
+      <div class="term"><div class="tb"><i></i><i></i><i></i><span>kali@karuppaiah: ~/engagement</span></div><div class="prog"><div id="bar"></div></div><div id="term" aria-live="off"></div></div>
+      <div><div id="finds"></div><p class="note">Illustrative simulation against a fictional target. Real engagements are always authorised and scoped.</p></div>
+    </div>
+  </section>
+
+  <section id="skills"><div class="lab">Skills</div><h2>Tools and expertise</h2><div class="g g3" id="skillGrid"></div></section>
+  <section id="experience"><div class="lab">Experience</div><h2>Where I've worked</h2><div class="g g2" id="jobs"></div></section>
+  <section id="certs"><div class="lab">Certifications</div><h2>Certified and trained</h2><div class="g g2" id="certList"></div></section>
+
+  <section id="contact">
+    <div class="g g2">
+      <div class="rv">
+        <div class="lab">Contact</div><h2>Let's secure your product</h2>
+        <p style="margin-bottom:1.6rem;max-width:30rem">Need a pentest, an API security review or a second pair of eyes on your app? Send a message and I'll reply soon.</p>
+        <div class="icons"><a class="ib" href="mailto:karuppaiahveerakalai@gmail.com" aria-label="Email me" title="Email me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a class="ib" href="https://www.linkedin.com/in/karuppaiah-v" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2.5 9h5v12h-5zM9.5 9h4.8v1.7h.07c.67-1.2 2.3-2.47 4.73-2.47 5.06 0 6 3.3 6 7.6V21h-5v-6.34c0-1.5-.03-3.44-2.1-3.44-2.1 0-2.42 1.64-2.42 3.33V21h-5V9Z"/></svg></a></div>
+        <ul class="cinfo">
+          <li><small>Location</small><span>Dindigul, India</span></li>
+          <li><small>Languages</small><span>English, Tamil, Kannada</span></li>
+        </ul>
+      </div>
+      <div class="card rv" style="padding:1.8rem">
+        <form id="cf">
+          <div><label for="n">Name</label><input id="n" required placeholder="Your full name"></div>
+          <div><label for="e">Email</label><input id="e" type="email" required placeholder="you@example.com"></div>
+          <div><label for="a">Address (optional)</label><input id="a" placeholder="City, Country"></div>
+          <div><label for="m">Mobile number</label><input id="m" type="tel" required placeholder="+91 XXXXXXXXXX"></div>
+          <div><label for="d">Message</label><textarea id="d" required placeholder="What would you like to discuss?"></textarea></div>
+          <button class="btn g" id="sb" type="submit">Send message</button>
+          <div id="st" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>&copy; 2026 Karuppaiah V &nbsp;|&nbsp; stay_curious(); stay_secure();</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+function $(i){return document.getElementById(i)}
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var jobs=[
+{t:"Cyber Security Engineer",co:"InnokwTech Pvt Ltd",d:"Jan 2025 — Present",w:1,li:["Black-box, gray-box and white-box pentesting of web apps, APIs and infrastructure (OWASP Top 10, API Top 10, PTES, NIST).","Exploit and validate SQLi, XSS, IDOR, SSRF, CSRF, RCE, auth bypass and business-logic flaws, scored with CVSS v3.1.","REST and GraphQL API testing covering JWT, OAuth 2.0, SSO and access-control mechanisms.","Manual and automated testing with Burp Suite, Nuclei, ZAP, SQLmap, Metasploit and custom scripts.","Executive-ready reports with reproducible PoCs, attack paths and remediation guidance."]},
+{t:"Independent Researcher",co:"AppSec Research & Bug Bounty",d:"Ongoing",li:["20+ high-confidence vulnerabilities reported across HackerOne, Bugcrowd, YesWeHack, Intigriti and OpenBugBounty.","Critical disclosures: IDOR in Zomato and InDriver, RCE in an e-commerce platform, SQLi in Majid Al Futtaim Retail.","Information disclosure in the Electroneum wallet and insecure file-upload chains.","High signal-to-noise reports aligned with responsible disclosure norms."]},
+{t:"System Administrator",co:"CMS IT Services",d:"Dec 2022 — Jul 2023",li:["Managed Windows Server 2012/16/22 and Linux (Ubuntu, RHEL) for availability and security.","Active Directory, GPO deployment, user/group management and policy enforcement.","Fortinet firewall policies, network segmentation, Zabbix and Nagios monitoring.","M365 administration, vulnerability assessments, patching and hardening."]},
+{t:"System Administrator",co:"Multifix Electro India Pvt Ltd",d:"Apr 2020 — Dec 2022",w:1,li:["AD administration, GPO, Windows/Linux deployments and L2/L3 support.","Cisco routers (1841/1800/2800) and switches (2960/2950): RIP, EIGRP, OSPF, VLAN.","VPN, firewall configuration and endpoint security; hardware troubleshooting, Outlook and M365 provisioning."]}];
+var svc=[["&lt;/&gt;","Web App Pentesting","Black, gray and white-box testing against the OWASP Top 10: SQLi, XSS, IDOR, SSRF, CSRF, RCE and auth bypass."],["{ }","API Security","REST and GraphQL testing covering JWT, OAuth 2.0, SSO and broken access control."],["::","Infrastructure VAPT","Network and server assessments with Nessus, Nmap and Metasploit, following PTES and NIST."],["[!]","Bug Bounty","Responsible disclosure on five platforms with high signal-to-noise reports."],["##","Security Hardening","Windows, Linux, Active Directory and Fortinet hardening, patching and network segmentation."],["PoC","Reporting","Executive-ready reports with PoCs, attack paths, CVSS v3.1 scores and remediation steps."]];
+var skills=[
+["VAPT & AppSec",["OWASP Top 10","OWASP API Top 10","PTES","NIST","Threat Modeling","CVSS v3.1","MITRE ATT&CK","SSDLC"]],
+["Vulnerability Classes",["SQL Injection","XSS","IDOR","SSRF","CSRF","RCE","XXE","Auth Bypass","Business Logic","Broken Access Control"]],
+["Scripting",["Python","Bash","PowerShell","C / C++","Java","HTML"]],
+["Security Tools",["Burp Suite","Nuclei","OWASP ZAP","Nessus","Metasploit","SQLmap","Nmap","Wireshark","Hashcat","Hydra","FFUF","Subfinder","Amass","Acunetix","BeEF","XSStrike"],"s2"],
+["Networking (Cisco)",["CCNA 200-301","Routers 1841/1800/2800","Switches 2960/2950","RIP / EIGRP / OSPF","VLAN / STP","DHCP / DNS"]],
+["Infra & Systems",["Windows Server 2012/16/22","Active Directory","Linux (RHEL/Ubuntu/Kali)","VMware vSphere","Hyper-V","Fortinet Firewall","Zabbix","Nagios","M365"],"all"]];
+var certs=["CEH — Certified Ethical Hacker","CCNA 200-301 — ID csco13703","RHCE & RHCSA — Red Hat","Jr Penetration Tester — TryHackMe","Web Fundamentals — TryHackMe","Ethical Hacking — Udemy","Penetration Testing — Udemy","Cybersecurity Program — AFITECH"];
+$("svc").innerHTML=svc.map(function(s){return '<div class="card svc rv"><div class="ic">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>'}).join('');
+$("jobs").innerHTML=jobs.map(function(j){return '<div class="card job rv '+(j.w?'s2':'')+'"><div class="top"><h3>'+j.t+'</h3><span class="dt">'+j.d+'</span></div><div class="co">'+j.co+'</div><ul>'+j.li.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
+$("skillGrid").innerHTML=skills.map(function(s){return '<div class="card rv '+(s[2]||'')+'"><h3>'+s[0]+'</h3><div class="tags">'+s[1].map(function(x){return '<span class="tag">'+x+'</span>'}).join('')+'</div></div>'}).join('');
+$("certList").innerHTML=certs.map(function(c){return '<div class="card cert rv">'+c+'</div>'}).join('');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+
+/* headline: verbs cycle with a decrypt effect; the lock opens during the "attack" and closes once secured */
+function scr(el,fin,delay,cb){
+  var ch="01#$%&@!<>/\\{}[]",t0=performance.now()+delay;
+  if(still){el.textContent=fin;if(cb)cb();return}
+  (function f(now){var p=Math.min(1,Math.max(0,(now-t0)/900)),o="";
+    for(var i=0;i<fin.length;i++)o+=fin[i]===" "?" ":(i/fin.length<p?fin[i]:ch[Math.floor(Math.random()*ch.length)]);
+    el.textContent=o;if(p<1)requestAnimationFrame(f);else if(cb)cb()})(performance.now());
+}
+var verbs=["Hacking","Probing","Exploiting","Auditing"],vi=0,lock=$("lock"),ttl=$("ttl");
+function cycle(){
+  lock.classList.add("open");ttl.classList.add("hot");
+  scr($("h1a"),verbs[vi],0,function(){
+    ttl.classList.remove("hot");
+    scr($("h1b"),"to secure them.",250,function(){
+      lock.classList.remove("open");
+      if(!still){vi=(vi+1)%verbs.length;setTimeout(cycle,4500)}
+    })})}
+if(still){lock.classList.remove("open")}else setTimeout(cycle,300);
+
+/* live pentest simulation (fictional target) */
+var steps=[
+{c:"nmap -sV -p- target.example",o:["22/tcp   open  ssh","443/tcp  open  https  nginx 1.24","8080/tcp open  http-proxy"]},
+{c:"ffuf -u https://target.example/FUZZ -w words.txt",o:["/api/v2     [Status: 200]","/admin      [Status: 403]","/uploads    [Status: 200]"]},
+{c:"curl /api/v2/users/1002 -H 'Auth: user-1001'",o:["[!] 200 OK: another user's record returned"],f:["IDOR: broken access control","High","CVSS 8.1"]},
+{c:"sqlmap -u 'target.example/item?id=1' --batch",o:["[!] parameter 'id' is injectable","back-end DBMS: MySQL"],f:["SQL injection on /item","Critical","CVSS 9.1"]},
+{c:"upload-test --endpoint /uploads --check-validation",o:["[!] file type not validated server-side","[!] code execution path confirmed"],f:["Unrestricted file upload to RCE","Critical","CVSS 9.8"]},
+{c:"report --cvss 3.1 --poc --remediation",o:["[✓] PoCs attached, fixes documented","[✓] responsible disclosure sent"],f:["Report delivered","Done","Reproducible PoCs + fixes"]}];
+var started=false;
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function sim(){
+  var term=$("term"),finds=$("finds"),bar=$("bar"),i=0;term.innerHTML="";finds.innerHTML="";bar.style.width="0";
+  function line(h,c){var d=document.createElement("div");d.className=c||"";d.innerHTML=h;term.appendChild(d);term.scrollTop=term.scrollHeight;return d}
+  (function step(){
+    if(i>=steps.length){if(!still)setTimeout(sim,5000);return}
+    var s=steps[i],d=line('<span class="gr">$</span> '),k=0;bar.style.width=((i+1)/steps.length*100)+"%";
+    (function type(){
+      if(k<s.c.length){d.appendChild(document.createTextNode(s.c[k++]));setTimeout(type,still?0:22);return}
+      var j=0;(function out(){
+        if(j<s.o.length){line(esc(s.o[j]),s.o[j].charAt(1)==="!"?"warn":"o");j++;setTimeout(out,still?0:300);return}
+        if(s.f){var f=document.createElement("div"),cl=s.f[1]==="Critical"?"crit":(s.f[1]==="High"?"high":"");f.className="find "+cl;f.innerHTML="<b>"+s.f[0]+"</b><span>"+s.f[1]+" · "+s.f[2]+"</span>";finds.appendChild(f)}
+        i++;setTimeout(step,still?0:750)})();
+    })();
+  })();
+}
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!started){started=true;sim();o.disconnect()}},{threshold:.25}).observe($("simulation"));
+
+/* 3D scene: stars + orbit of security tools around a glowing core */
+(function(){
+  if(!window.THREE)return;
+  var R=new THREE.WebGLRenderer({canvas:$("gl"),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+  var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.1,100);C.position.z=10;
+  function glow(col){var c=document.createElement("canvas");c.width=c.height=64;var x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,col);g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
+  function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+  function tile(txt,col){var c=document.createElement("canvas");c.width=c.height=128;var x=c.getContext("2d");
+    rr(x,8,8,112,112,24);x.fillStyle="rgba(26,16,66,.92)";x.fill();x.strokeStyle="rgba(180,155,255,.6)";x.lineWidth=3;x.stroke();
+    x.fillStyle=col;x.fillRect(38,96,52,5);x.fillStyle="#fff";x.font="700 "+(txt.length>5?21:28)+"px monospace";x.textAlign="center";x.textBaseline="middle";x.fillText(txt,64,58);return new THREE.CanvasTexture(c)}
+
+  var N=1800,p=new Float32Array(N*3);for(var i=0;i<N*3;i+=3){p[i]=(Math.random()-.5)*70;p[i+1]=(Math.random()-.5)*45;p[i+2]=-Math.random()*40+6}
+  var sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.BufferAttribute(p,3));
+  var stars=new THREE.Points(sg,new THREE.PointsMaterial({size:.07,color:0xdcd2ff,transparent:true,opacity:.85}));S.add(stars);
+
+  var orb=new THREE.Group();S.add(orb);orb.rotation.x=1.0;orb.rotation.z=.25;
+  var core=new THREE.Mesh(new THREE.IcosahedronGeometry(.9,1),new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true}));orb.add(core);
+  var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glow("rgba(139,92,246,.95)"),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));halo.scale.set(6,6,1);orb.add(halo);
+  function ring(r,col,op){var pts=[];for(var a=0;a<=128;a++)pts.push(new THREE.Vector3(Math.cos(a/128*6.2832)*r,Math.sin(a/128*6.2832)*r,0));
+    orb.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op})))}
+  ring(3.7,0x8b5cf6,.55);ring(2.2,0x22d3ee,.4);ring(4.6,0x3b82f6,.2);
+
+  var outer=[["BURP","#fb923c"],["NMAP","#22d3ee"],["SQLMAP","#ff4d8d"],["MSF","#ef4444"],["WIRESHARK","#3b82f6"],["ZAP","#22ff88"],["NUCLEI","#b49bff"],["PYTHON","#fbbf24"]],
+      inner=[["KALI","#3b82f6"],["FFUF","#22d3ee"],["OWASP","#22ff88"],["JWT","#ff4d8d"],["BASH","#b49bff"]],tiles=[];
+  outer.forEach(function(t,i){var s=new THREE.Sprite(new THREE.SpriteMaterial({map:tile(t[0],t[1]),transparent:true}));s.scale.set(1.15,1.15,1);orb.add(s);tiles.push({s:s,r:3.7,a:i/outer.length*6.2832,v:.12})});
+  inner.forEach(function(t,i){var s=new THREE.Sprite(new THREE.SpriteMaterial({map:tile(t[0],t[1]),transparent:true}));s.scale.set(.85,.85,1);orb.add(s);tiles.push({s:s,r:2.2,a:i/inner.length*6.2832,v:-.2})});
+
+  var lp=new Float32Array(tiles.length*6),lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.BufferAttribute(lp,3));
+  orb.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x8b5cf6,transparent:true,opacity:.22})));
+  var gtex=glow("rgba(34,255,136,1)"),pk=tiles.map(function(){var s=new THREE.Sprite(new THREE.SpriteMaterial({map:gtex,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));s.scale.set(.38,.38,1);orb.add(s);return s});
+
+  var mx=0,sy=0,t0=performance.now();
+  addEventListener("mousemove",function(e){mx=e.clientX/innerWidth-.5});
+  addEventListener("scroll",function(){sy=scrollY},{passive:true});
+  function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}size();addEventListener("resize",size);
+  (function frame(now){
+    var t=(now-t0)/1000,wide=innerWidth>900,up=sy/innerHeight*9.3;
+    orb.position.set(wide?3.6:0,(wide?-.3:-3.6)+up,0);orb.scale.setScalar(wide?1:.68);
+    orb.rotation.z=.25+Math.sin(t*.25)*.12;core.rotation.y=t*.8;core.rotation.x=t*.5;halo.material.opacity=.75+Math.sin(t*2)*.2;
+    tiles.forEach(function(k,i){var a=k.a+t*k.v,x=Math.cos(a)*k.r,y=Math.sin(a)*k.r;k.s.position.set(x,y,0);
+      lp.set([x,y,0,0,0,0],i*6);var q=(t*.45+i*.17)%1;pk[i].position.set(x*(1-q),y*(1-q),0)});
+    lg.attributes.position.needsUpdate=true;
+    stars.rotation.y=t*.01+mx*.1;stars.position.y=sy*.004;
+    C.position.x+=(mx*.8-C.position.x)*.04;
+    R.render(S,C);if(!still)requestAnimationFrame(frame);
+  })(performance.now());
+})();
+
+/* contact form (EmailJS, no IP or visitor tracking) */
+var KEY="q4Se6YsZlL744ZQkS",SVC="service_9bfiuse",TPL="template_brb1c59",TO="karuppaiahveerakalai@gmail.com";
+var ready=!!window.emailjs;if(ready)emailjs.init({publicKey:KEY});
+(function(){var ref=new URLSearchParams(location.search).get("ref");if(!ref||!ready)return;ref=ref.replace(/[^\w\-. ]/g,"").slice(0,60);
+  try{if(sessionStorage.getItem("ref")===ref)return}catch(e){}
+  emailjs.send(SVC,"template_l2vyasn",{visitor_ip:"not collected — link label: "+ref,visit_time:new Date().toString(),page_url:location.origin+location.pathname,to_email:TO})
+   .then(function(){try{sessionStorage.setItem("ref",ref)}catch(e){}}).catch(function(){});})();
+$("cf").addEventListener("submit",function(ev){
+  ev.preventDefault();var st=$("st"),b=$("sb"),g=function(i){return $(i).value.trim()};
+  var p={name:g("n"),email:g("e"),address:g("a"),mobile:g("m"),description:g("d"),to_email:TO};
+  b.disabled=true;st.className="";st.textContent="Sending...";
+  if(!ready){location.href="mailto:"+TO+"?subject="+encodeURIComponent("Portfolio contact from "+p.name)+"&body="+encodeURIComponent(p.description+"\n\n"+p.name+" | "+p.email+" | "+p.mobile);b.disabled=false;return}
+  emailjs.send(SVC,TPL,p).then(function(){st.textContent="✓ Message sent. I'll get back to you soon.";st.className="ok";ev.target.reset()})
+   .catch(function(){st.textContent="✗ Send failed. Please email me directly.";st.className="err"})
+   .finally(function(){b.disabled=false});
+});
+</script>
+</body>
+</html>
